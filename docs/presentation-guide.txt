@@ -1,0 +1,42 @@
+EXAMINATION MANAGEMENT PORTAL — VIDEO AND VIVA GUIDE
+
+Replace the personal-detail and Drive-link placeholders in the report yourself.
+Record a 5–10 minute video and enable “anyone with the link” access on your Drive upload.
+
+Suggested 6-minute recording
+00:00–00:30  Your name, roll number, problem and project title.
+00:30–01:00  Explain Flask APIs, Vue/Bootstrap UI, SQLite, Redis and Celery.
+01:00–02:00  Admin: dashboard, course, exam timelines, assignments and rubric.
+02:00–03:00  Examiner: assigned exam, creation window, create available slot.
+03:00–04:00  Admin opens booking; student books, sees status and cancellation deadline.
+04:00–05:00  Explain evaluation after the slot starts. Show the seeded completed assessment,
+              rubric scores, publication gate, feedback and printable scorecard.
+05:00–05:40  Show worker and scheduler terminals, request CSV export, notification and download.
+              Trigger reminder/monthly report and show local .eml outbox delivery.
+05:40–06:00  Reports, duplicate/capacity prevention, test suite and limitations.
+
+Live timeline setup
+Use the seeded “Database Design Practical” for slot creation; its creation window is open.
+Use “Application Development Viva” for booking; its booking window is open.
+Use “Data Structures Assessment” for a published scorecard.
+An examiner cannot evaluate a future slot. For a full end-to-end live demo, create a short
+timeline in advance, book before its deadline, wait for the slot start and then evaluate.
+Do not change validation rules just to bypass the required windows.
+
+Be ready to explain
+1. Why students cannot become administrators by changing a request body.
+2. How JWT signature/expiry and live database roles protect the API.
+3. Why BEGIN IMMEDIATE and the partial unique booking index are both needed.
+4. How cancelled bookings retain history while freeing a seat.
+5. The rubric weighted-score formula and why published scores are locked.
+6. Redis cache expiry and invalidation versus SQLite transaction correctness.
+7. The difference between a Celery worker, broker and beat scheduler.
+8. Why the export API returns 202 instead of directly returning a CSV.
+9. The meaning of each relationship in the ER diagram.
+10. How to add a field, change an API response and update a Vue view.
+
+AI declaration
+This implementation was generated with substantial AI coding assistance. Disclose that fact
+and any later tools you use. Review every file, run the tests and understand the project
+before presenting it as your course submission. Your institution's declaration form may
+require a specific format that was not included in the pasted brief.

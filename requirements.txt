@@ -1,0 +1,5 @@
+Flask>=2.3,<4
+PyJWT>=2.8,<3
+redis>=5,<7
+celery>=5.3,<6
+tzdata; platform_system == 'Windows'

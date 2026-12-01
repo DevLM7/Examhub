@@ -1,0 +1,39 @@
+ExamHub verification · 1 December 2026
+
+The project was launched from the Desktop examhub folder using Start ExamHub.cmd.
+The existing SQLite database was copied using SQLite's backup API before migration.
+The local demonstration contains eight courses and nine examinations.
+
+Automated checks
+python -m unittest discover -s tests -q
+53 collected. 52 passed. One live Redis integration test skipped.
+node --test tests/test_frontend.cjs
+22 passed. Combined result 74 passed, one skipped.
+
+Coverage includes the three roles, revocable logout, assignment and student-data isolation,
+timeline gates, slot conflicts, deadlines, simultaneous final-seat requests, cancellation,
+rescheduling, evaluation drafts, direct totals, final locking, publication, notifications,
+report generation, delivery retries and deduplication, CSV contents, download ownership,
+cache invalidation, profile updates, filtering, pagination, calendar dates and wizard validation.
+
+Browser checks
+Signed in as each role on http://127.0.0.1:5000/ and switched through Log out.
+Opened the admin six-step examination wizard and saw eight course choices.
+Opened the examiner slot form and saw six examinations accepting slot creation.
+Opened student Results and saw the published Data Structures Assessment score of 86/100.
+Opened the admin Reports page, including the six operational charts and monthly report controls.
+The browser was returned to the sign-in screen.
+
+Service limits
+A real Celery worker and scheduler processed tasks using the isolated test transport.
+A local SMTP test server accepted the reminder and report messages. No external mailbox was tested.
+Redis did not start in this Windows session. The production Redis transport, live scheduled
+delivery and live CSV exports therefore need a running Redis service, worker and scheduler.
+Use the Redis section of README.md to start these services and enable the live integration test.
+
+The supplied master brief ends at “Secure session” in section 46. The three UI reference images
+named inside it were unavailable. Visual verification uses the written requirements.
+The project report retains placeholders for the student's identifying details and recording link.
+
+Dashboard and change request verification
+Checked the role-specific agenda, compact results card at desktop and 390px widths, an examiner reply, admin decision and rescheduling through Manage booking in an isolated demo instance. The student saw the new 11:00 am session, examiner and venue. Verified request ownership, slot-thread privacy, notifications, concurrent decisions and existing-slot subject display in automated tests.

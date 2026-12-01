@@ -1,0 +1,132 @@
+erDiagram
+    USERS ||--o{ ASSIGNMENTS : "examiner assigned"
+    EXAMS ||--o{ ASSIGNMENTS : "has examiners"
+    COURSES ||--o{ EXAMS : contains
+    EXAMS ||--o{ RUBRICS : defines
+    EXAMS ||--o{ SLOTS : offers
+    USERS ||--o{ SLOTS : "examiner creates"
+    USERS ||--o{ BOOKINGS : "student books"
+    SLOTS ||--o{ BOOKINGS : receives
+    EXAMS ||--o{ BOOKINGS : records
+    BOOKINGS ||--o| EVALUATIONS : assessed
+    USERS ||--o{ EVALUATIONS : "examiner evaluates"
+    USERS ||--o{ JOBS : requests
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS |o--o{ AUDIT : performs
+    USERS ||--o| STUDENT_PROFILES : has
+    USERS ||--o| EXAMINER_PROFILES : has
+    EVALUATIONS ||--o{ EVALUATION_SCORES : contains
+    RUBRICS ||--o{ EVALUATION_SCORES : grades
+    MONTHLY_REPORTS {
+        text period PK
+        text content
+        text generated_at
+        text delivery_status
+    }
+    DELIVERY_LOGS {
+        text delivery_key PK
+        text kind
+        text recipient
+        text status
+        integer attempts
+    }
+    BOOKINGS |o--o{ CHANGE_REQUESTS : concerns
+    SLOTS |o--o{ CHANGE_REQUESTS : concerns
+    USERS ||--o{ CHANGE_REQUESTS : opens
+    CHANGE_REQUESTS ||--|{ CHANGE_REQUEST_MESSAGES : contains
+    USERS ||--o{ CHANGE_REQUEST_MESSAGES : writes
+    USERS {
+        integer id PK
+        text name
+        text email UK
+        text password_hash
+        text role
+        text department
+        text contact
+        boolean active
+        text created_at
+    }
+    COURSES {
+        integer id PK
+        text code UK
+        text name
+        text description
+        text status
+    }
+    EXAMS {
+        integer id PK
+        integer course_id FK
+        text name
+        text type
+        integer duration
+        real max_marks
+        text slot_start
+        text slot_end
+        text booking_start
+        text booking_end
+        text status
+        boolean published
+        text instructions
+    }
+    ASSIGNMENTS {
+        integer exam_id PK,FK
+        integer examiner_id PK,FK
+    }
+    RUBRICS {
+        integer id PK
+        integer exam_id FK
+        text name
+        real max_marks
+        real weight
+        text description
+    }
+    SLOTS {
+        integer id PK
+        integer exam_id FK
+        integer examiner_id FK
+        text starts_at
+        text ends_at
+        integer capacity
+        text status
+        text meeting_link
+        text location
+    }
+    BOOKINGS {
+        integer id PK
+        integer student_id FK
+        integer slot_id FK
+        integer exam_id FK
+        text created_at
+        text status
+    }
+    EVALUATIONS {
+        integer id PK
+        integer booking_id FK,UK
+        integer examiner_id FK
+        real total
+        text remarks
+        text scores_json
+        text evaluated_at
+    }
+    JOBS {
+        text id PK
+        integer user_id FK
+        text status
+        text filename
+        text error
+        text created_at
+    }
+    NOTIFICATIONS {
+        integer id PK
+        integer user_id FK
+        text message
+        boolean read
+        text created_at
+    }
+    AUDIT {
+        integer id PK
+        integer actor_id FK
+        text action
+        text detail
+        text created_at
+    }
